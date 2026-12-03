@@ -1,0 +1,23 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# Netlify permanent-domain deployment config (works with git integration or the CLI)
+[build]
+  base = "frontend"
+  command = "npm ci --no-audit --no-fund && npm run build"
+  publish = "dist"
+  environment = { NODE_VERSION = "20" }
+
+# SPA: unknown paths fall back to index.html (routing happens client-side)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/insights.json"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
